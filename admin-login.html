@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — BladeCuts</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>" />
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-bg"></div>
+  <div class="login-card">
+    <div style="text-align:center;margin-bottom:32px">
+      <div style="width:60px;height:60px;background:linear-gradient(135deg,var(--purple),var(--purple-dark));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 20px">🔐</div>
+      <h1>Área Admin</h1>
+      <p>Acesso restrito — BladeCuts</p>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="adminUser">Usuário</label>
+      <input type="text" id="adminUser" class="form-input" placeholder="Digite seu usuário" autocomplete="username" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="adminPass">Senha</label>
+      <div style="position:relative">
+        <input type="password" id="adminPass" class="form-input" placeholder="Digite sua senha" autocomplete="current-password" style="padding-right:48px" />
+        <button id="togglePass" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gray-400);cursor:pointer;font-size:1rem">👁</button>
+      </div>
+    </div>
+
+    <div id="loginError" class="hidden" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#fca5a5;padding:12px 16px;border-radius:10px;font-size:.85rem;margin-bottom:20px;text-align:center">
+      ❌ Usuário ou senha incorretos
+    </div>
+
+    <button class="btn btn-primary" id="loginBtn" style="width:100%;justify-content:center;font-size:1rem;padding:16px">
+      Entrar no painel
+    </button>
+
+    <div style="text-align:center;margin-top:24px">
+      <a href="index.html" style="color:var(--gray-600);font-size:.82rem;text-decoration:none">← Voltar ao site</a>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Redirect if already logged in
+    if (sessionStorage.getItem('bladecuts_admin')) {
+      window.location.href = 'admin-dashboard.html';
+    }
+
+    const togglePass = document.getElementById('togglePass');
+    const passInput = document.getElementById('adminPass');
+    togglePass?.addEventListener('click', () => {
+      passInput.type = passInput.type === 'password' ? 'text' : 'password';
+    });
+
+    function tryLogin() {
+      const user = document.getElementById('adminUser').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      const db = window.BladeCuts.loadDB();
+      const err = document.getElementById('loginError');
+
+      if (user === db.admin.user && pass === db.admin.pass) {
+        sessionStorage.setItem('bladecuts_admin', '1');
+        window.BladeCuts.showLoading('Entrando...');
+        setTimeout(() => window.location.href = 'admin-dashboard.html', 800);
+      } else {
+        err.classList.remove('hidden');
+        passInput.value = '';
+        setTimeout(() => err.classList.add('hidden'), 3000);
+      }
+    }
+
+    document.getElementById('loginBtn')?.addEventListener('click', tryLogin);
+    document.getElementById('adminPass')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') tryLogin();
+    });
+    document.getElementById('adminUser')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('adminPass').focus();
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agendar Horário — BladeCuts</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💈</text></svg>" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">💈</div>
+      BLADE<span>CUTS</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="index.html#servicos">Cortes</a></li>
+      <li><a href="index.html#barbeiros">Barbeiros</a></li>
+      <li><a href="index.html#contato">Contato</a></li>
+      <li class="nav-cta"><a href="agendamento.html" class="btn btn-primary btn-sm active">Agendar</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Início</a>
+  <a href="index.html#servicos">Cortes</a>
+  <a href="index.html#barbeiros">Barbeiros</a>
+  <a href="index.html#contato">Contato</a>
+</div>
+
+<!-- BOOKING SECTION -->
+<section class="booking-section">
+  <div class="container">
+    <div class="section-header text-center" style="margin-bottom:40px">
+      <span class="section-label">Online</span>
+      <h1 class="section-title">Fazer <span class="text-purple">Agendamento</span></h1>
+      <p class="section-desc" style="margin:12px auto 0">Escolha seu serviço, barbeiro e horário preferido.</p>
+    </div>
+
+    <!-- Success screen (hidden initially) -->
+    <div id="bookingSuccess" class="hidden" style="max-width:580px;margin:0 auto">
+      <div class="booking-form-wrapper">
+        <div class="confirmation-success">
+          <div class="success-icon">✅</div>
+          <h2 style="font-family:var(--font-display);font-size:2rem;letter-spacing:1px;margin-bottom:12px">Agendado!</h2>
+          <p style="color:var(--gray-400);margin-bottom:8px">
+            Olá, <strong id="successName"></strong>! Seu horário foi reservado com sucesso.
+          </p>
+          <p style="color:var(--gray-600);font-size:.88rem;margin-bottom:32px">
+            📅 <strong id="successDate"></strong> às <strong id="successTime"></strong>
+          </p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <a href="agendamento.html" class="btn btn-outline">Novo agendamento</a>
+            <a href="index.html" class="btn btn-ghost">Voltar ao início</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking form -->
+    <div id="bookingForm" class="booking-form-wrapper" style="max-width:700px;margin:0 auto">
+      <!-- Step indicators -->
+      <div class="booking-steps">
+        <div class="booking-step-item active" data-step="1">
+          <div class="step-dot">1</div>
+          <span class="step-label">Dados</span>
+        </div>
+        <div class="booking-step-item" data-step="2">
+          <div class="step-dot">2</div>
+          <span class="step-label">Serviço</span>
+        </div>
+        <div class="booking-step-item" data-step="3">
+          <div class="step-dot">3</div>
+          <span class="step-label">Barbeiro</span>
+        </div>
+        <div class="booking-step-item" data-step="4">
+          <div class="step-dot">4</div>
+          <span class="step-label">Horário</span>
+        </div>
+        <div class="booking-step-item" data-step="5">
+          <div class="step-dot">5</div>
+          <span class="step-label">Confirmar</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Personal info -->
+      <div class="form-section active" id="step1">
+        <div class="form-title">Seus dados</div>
+        <div class="form-subtitle">Para confirmar o agendamento, precisamos de algumas informações.</div>
+        <div class="form-group">
+          <label class="form-label" for="clientName">Nome completo *</label>
+          <input type="text" id="clientName" class="form-input" placeholder="Ex: João da Silva" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="clientPhone">Telefone / WhatsApp *</label>
+          <input type="tel" id="clientPhone" class="form-input" placeholder="(31) 99999-9999" autocomplete="tel" />
+        </div>
+      </div>
+
+      <!-- Step 2: Service -->
+      <div class="form-section" id="step2">
+        <div class="form-title">Escolha o serviço</div>
+        <div class="form-subtitle">Selecione o tipo de serviço desejado.</div>
+        <div class="select-grid" id="servicesGrid"></div>
+      </div>
+
+      <!-- Step 3: Barber -->
+      <div class="form-section" id="step3">
+        <div class="form-title">Escolha o barbeiro</div>
+        <div class="form-subtitle">Cada barbeiro tem sua especialidade.</div>
+        <div class="select-grid" id="barbersGrid"></div>
+      </div>
+
+      <!-- Step 4: Date & Time -->
+      <div class="form-section" id="step4">
+        <div class="form-title">Data e horário</div>
+        <div class="form-subtitle">Escolha quando você quer ser atendido.</div>
+        <div class="form-group">
+          <label class="form-label" for="dateInput">Data *</label>
+          <input type="date" id="dateInput" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Horário disponível *</label>
+          <div class="time-grid" id="timeGrid"></div>
+        </div>
+      </div>
+
+      <!-- Step 5: Confirmation -->
+      <div class="form-section" id="step5">
+        <div class="form-title">Confirmar agendamento</div>
+        <div class="form-subtitle">Verifique os detalhes antes de confirmar.</div>
+        <div class="confirmation-card" id="confirmCard"></div>
+        <div class="form-nav" style="margin-top:28px">
+          <button class="btn btn-ghost" id="prevBtnBottom" onclick="document.getElementById('prevBtn').click()">← Voltar</button>
+          <button class="btn btn-primary btn-lg" id="confirmBtn">✅ Confirmar Agendamento</button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="form-nav" id="formNav">
+        <button class="btn btn-ghost" id="prevBtn" style="display:none">← Voltar</button>
+        <button class="btn btn-primary" id="nextBtn">Próximo ➜</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer minimal -->
+<footer style="background:#050810;padding:32px 0;border-top:1px solid rgba(255,255,255,0.06);text-align:center">
+  <p style="color:var(--gray-600);font-size:.82rem">© 2025 BladeCuts · Desenvolvido por Pedro Nascimento</p>
+</footer>
+
+<script src="app.js"></script>
+<script src="agenda.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

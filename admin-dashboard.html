@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin — BladeCuts</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+</head>
+<body>
+
+<!-- Mobile sidebar toggle -->
+<button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="adminSidebar">
+    <div class="sidebar-logo">
+      <div class="nav-logo-icon" style="width:32px;height:32px;background:linear-gradient(135deg,var(--purple),var(--purple-dark));border-radius:8px;display:flex;align-items:center;justify-content:center">💈</div>
+      <h2>BladeCuts</h2>
+    </div>
+
+    <span class="sidebar-section">Principal</span>
+    <button class="sidebar-link active" data-section="sec-dashboard">
+      <span class="icon">📊</span> Dashboard
+    </button>
+    <button class="sidebar-link" data-section="sec-appointments">
+      <span class="icon">📅</span> Agendamentos
+    </button>
+
+    <span class="sidebar-section">Gestão</span>
+    <button class="sidebar-link" data-section="sec-barbers">
+      <span class="icon">✂️</span> Barbeiros
+    </button>
+    <button class="sidebar-link" data-section="sec-services">
+      <span class="icon">💈</span> Serviços
+    </button>
+
+    <div class="sidebar-bottom">
+      <a href="index.html" class="sidebar-link">
+        <span class="icon">🌐</span> Ver site
+      </a>
+      <button class="sidebar-link" id="logoutBtn">
+        <span class="icon">🚪</span> Sair
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-content">
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="admin-section active" id="sec-dashboard">
+      <div class="admin-header">
+        <h1>Dashboard</h1>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="font-size:.82rem;color:var(--gray-600)" id="currentDate"></div>
+          <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--purple),var(--purple-dark));border-radius:50%;display:flex;align-items:center;justify-content:center">👤</div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card purple">
+          <div class="metric-icon purple">👥</div>
+          <div class="metric-value" id="metricTotal">0</div>
+          <div class="metric-label">Total de clientes</div>
+        </div>
+        <div class="metric-card blue">
+          <div class="metric-icon blue">📅</div>
+          <div class="metric-value" id="metricToday">0</div>
+          <div class="metric-label">Agendamentos hoje</div>
+        </div>
+        <div class="metric-card green">
+          <div class="metric-icon green">📈</div>
+          <div class="metric-value" id="metricWeek">0</div>
+          <div class="metric-label">Esta semana</div>
+        </div>
+        <div class="metric-card orange">
+          <div class="metric-icon orange">💰</div>
+          <div class="metric-value" style="font-size:1.6rem" id="metricRevenue">R$ 0,00</div>
+          <div class="metric-label">Receita semanal</div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="chart-container">
+        <div class="chart-title">📊 Agendamentos — últimos 7 dias</div>
+        <div class="bar-chart" id="appointmentsChart">
+          <div style="color:var(--gray-600);font-size:.85rem;width:100%;text-align:center;padding:40px 0">Carregando...</div>
+        </div>
+      </div>
+
+      <!-- Upcoming -->
+      <div class="table-wrapper">
+        <div class="table-header">
+          <h3>Próximos agendamentos</h3>
+          <button class="btn btn-ghost btn-sm" onclick="document.querySelector('[data-section=sec-appointments]').click()">Ver todos →</button>
+        </div>
+        <div style="padding:0 24px 24px" id="upcomingList">
+          <p style="color:var(--gray-600);font-size:.85rem;padding:20px 0">Carregando...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== APPOINTMENTS ===== -->
+    <section class="admin-section" id="sec-appointments">
+      <div class="admin-header">
+        <h1>Agendamentos</h1>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input type="text" id="searchInput" class="form-input" placeholder="🔍 Buscar cliente..." style="max-width:200px;padding:10px 14px;font-size:.85rem" />
+          <button class="btn btn-ghost btn-sm" id="filterAll">Todos</button>
+          <button class="btn btn-outline btn-sm" id="filterToday">Hoje</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Barbeiro</th>
+              <th>Serviço</th>
+              <th>Data</th>
+              <th>Horário</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsBody">
+            <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--gray-600)">Carregando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== BARBERS ===== -->
+    <section class="admin-section" id="sec-barbers">
+      <div class="admin-header">
+        <h1>Barbeiros</h1>
+        <button class="btn btn-primary" id="addBarberBtn">+ Adicionar barbeiro</button>
+      </div>
+      <div class="barbers-grid" id="barbersAdminGrid"></div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="admin-section" id="sec-services">
+      <div class="admin-header">
+        <h1>Serviços</h1>
+        <button class="btn btn-primary" id="addServiceBtn">+ Adicionar serviço</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Ícone</th>
+              <th>Nome</th>
+              <th>Preço</th>
+              <th>Duração</th>
+              <th>Descrição</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="servicesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== BARBER MODAL ===== -->
+<div class="modal-overlay hidden" id="barberModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="barberModalTitle">Barbeiro</h2>
+      <button class="modal-close" onclick="closeModal('barberModal')">✕</button>
+    </div>
+    <input type="hidden" id="barberModalId" />
+    <div class="form-group">
+      <label class="form-label">Nome completo *</label>
+      <input type="text" id="barberName" class="form-input" placeholder="Ex: João Silva" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Título</label>
+      <input type="text" id="barberTitle" class="form-input" placeholder="Ex: Mestre Barbeiro" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Especialidade</label>
+      <input type="text" id="barberSpecialty" class="form-input" placeholder="Ex: Degradê & Afro" />
+    </div>
+    <div style="display:flex;gap:12px;margin-top:8px">
+      <button class="btn btn-ghost" onclick="closeModal('barberModal')" style="flex:1;justify-content:center">Cancelar</button>
+      <button class="btn btn-primary" id="saveBarberBtn" style="flex:2;justify-content:center">Salvar barbeiro</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SERVICE MODAL ===== -->
+<div class="modal-overlay hidden" id="serviceModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="serviceModalTitle">Serviço</h2>
+      <button class="modal-close" onclick="closeModal('serviceModal')">✕</button>
+    </div>
+    <input type="hidden" id="serviceModalId" />
+    <div style="display:grid;grid-template-columns:80px 1fr;gap:16px">
+      <div class="form-group">
+        <label class="form-label">Ícone</label>
+        <input type="text" id="serviceIcon" class="form-input" placeholder="✂️" style="text-align:center;font-size:1.4rem" maxlength="4" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nome do serviço *</label>
+        <input type="text" id="serviceName" class="form-input" placeholder="Ex: Corte Tradicional" />
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="form-group">
+        <label class="form-label">Preço (R$) *</label>
+        <input type="number" id="servicePrice" class="form-input" placeholder="Ex: 45" min="0" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Duração</label>
+        <input type="text" id="serviceDuration" class="form-input" placeholder="Ex: 40 min" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Descrição</label>
+      <input type="text" id="serviceDesc" class="form-input" placeholder="Breve descrição..." />
+    </div>
+    <div style="display:flex;gap:12px;margin-top:8px">
+      <button class="btn btn-ghost" onclick="closeModal('serviceModal')" style="flex:1;justify-content:center">Cancelar</button>
+      <button class="btn btn-primary" id="saveServiceBtn" style="flex:2;justify-content:center">Salvar serviço</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="admin.js"></script>
+<script>
+  document.getElementById('currentDate').textContent = new Date().toLocaleDateString('pt-BR', {
+    weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+  });
+</script>
+</body>
+</html>

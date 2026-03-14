@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BladeCuts — Barbearia Premium</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💈</text></svg>" />
+
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">💈</div>
+      BLADE<span>CUTS</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#inicio" class="active">Início</a></li>
+      <li><a href="#servicos">Cortes</a></li>
+      <li><a href="#barbeiros">Barbeiros</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li class="nav-cta"><a href="agendamento.html" class="btn btn-primary btn-sm">Agendar</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inicio">Início</a>
+  <a href="#servicos">Cortes</a>
+  <a href="#barbeiros">Barbeiros</a>
+  <a href="#contato">Contato</a>
+  <a href="agendamento.html" class="btn btn-primary" style="margin-top:8px;text-align:center;justify-content:center">Agendar</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="hero-content">
+      <div class="hero-badge">✦ Barbearia Premium em Sete Lagoas</div>
+      <h1>
+        BLADE<br>
+        <span class="line-highlight">CUTS</span><br>
+        PREMIUM
+      </h1>
+      <p>Mais do que um corte — uma experiência. Barbeiros especializados, ambiente exclusivo e resultados que falam por si.</p>
+      <div class="hero-actions">
+        <a href="agendamento.html" class="btn btn-primary btn-lg">✂️ Agendar horário</a>
+        <a href="#servicos" class="btn btn-outline btn-lg">Ver serviços</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">3+</span>
+          <span class="hero-stat-label">Barbeiros</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">5★</span>
+          <span class="hero-stat-label">Avaliação</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">500+</span>
+          <span class="hero-stat-label">Clientes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-label">O que oferecemos</span>
+      <h2 class="section-title">Nossos <span class="text-purple">Serviços</span></h2>
+      <p class="section-desc" style="margin:16px auto 0">Do clássico ao moderno, cada corte é executado com precisão e cuidado.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <!-- Services will be injected here by JS -->
+      <div class="service-card">
+        <img src="c1.jpg" alt="Corte Tradicional" class="service-image">
+        <div class="service-name">Corte Tradicional</div>
+        <div class="service-desc">O clássico corte com presença e atitude</div>
+        <div class="service-price">R$ 35</div>
+      </div>
+      <div class="service-card">
+        <img src="c2.webp" alt="Degradê" class="service-image">
+        <div class="service-name">Degradê</div>
+        <div class="service-desc">Fade moderno e preciso</div>
+        <div class="service-price">R$ 45</div>
+      </div>
+      <div class="service-card">
+        <img src="c4.png" alt="Barba" class="service-image">
+        <div class="service-name">Barba</div>
+        <div class="service-desc">Modelagem e hidratação</div>
+        <div class="service-price">R$ 30</div>
+      </div>
+      <div class="service-card">
+        <img src="c5.avif" alt="Corte + Barba" class="service-image">
+        <div class="service-name">Corte + Barba</div>
+        <div class="service-desc">Combo completo</div>
+        <div class="service-price">R$ 65</div>
+      </div>
+      <div class="service-card">
+        <img src="c6.jpg" class="service-image">
+        <div class="service-name">Pigmentação</div>
+        <div class="service-desc">Realce seu corte com acabamento uniforme.</div>
+        <div class="service-price">R$ 80</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== BARBERS ===== -->
+<section class="barbers" id="barbeiros">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-label">Nossa equipe</span>
+      <h2 class="section-title">Conheça os <span class="text-purple">Barbeiros</span></h2>
+    </div>
+    <div class="barbers-grid" id="barbersDisplay">
+      <div class="barber-card">
+        <div class="barber-avatar">JS</div>
+        <div class="barber-name">João Silva</div>
+        <div class="barber-title">Mestre Barbeiro</div>
+        <div class="barber-specialty">Degradê & Afro</div>
+      </div>
+      <div class="barber-card">
+        <div class="barber-avatar">RM</div>
+        <div class="barber-name">Rafael Melo</div>
+        <div class="barber-title">Barbeiro Sênior</div>
+        <div class="barber-specialty">Corte Clássico</div>
+      </div>
+      <div class="barber-card">
+        <div class="barber-avatar">DC</div>
+        <div class="barber-name">Diego Costa</div>
+        <div class="barber-title">Barbeiro Especialista</div>
+        <div class="barber-specialty">Barba & Navalha</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-it-works">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-label">Como funciona</span>
+      <h2 class="section-title">Agendar é <span class="text-purple">Simples</span></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <div class="step-title">Escolha o serviço</div>
+        <div class="step-desc">Corte, barba, degradê ou o combo completo — você decide.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <div class="step-title">Escolha o barbeiro</div>
+        <div class="step-desc">Cada profissional tem sua especialidade. Escolha o seu favorito.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <div class="step-title">Escolha data e hora</div>
+        <div class="step-desc">Veja os horários disponíveis em tempo real e marque o seu.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <div class="step-title">Pronto!</div>
+        <div class="step-desc">Agendamento confirmado. Apareça na hora certa e relaxe.</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:52px">
+      <a href="agendamento.html" class="btn btn-primary btn-lg">✂️ Agendar agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="contato">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html" style="margin-bottom:4px">
+          <div class="nav-logo-icon">💈</div>
+          BLADE<span>CUTS</span>
+        </a>
+        <p>Barbearia premium em Sete Lagoas. Excelência em cada detalhe desde o primeiro corte.</p>
+        <a href="https://wa.me/5531992546664?text=Olá,%20quero%20saber%20mais%20sobre%20os%20serviços%20da%20barbearia." target="_blank" class="btn-whatsapp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Fale conosco no WhatsApp
+        </a>
+      </div>
+      <div>
+        <div class="footer-title">Links</div>
+        <ul class="footer-links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#barbeiros">Barbeiros</a></li>
+          <li><a href="agendamento.html">Agendar</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Contato</div>
+        <div class="footer-contact">
+          <div class="footer-contact-item">
+            <span>📍</span>
+            <span>Sete Lagoas - MG</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>📞</span>
+            <span>(31) 99254-6664</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>🕒</span>
+            <span>Seg–Sáb: 09h às 19h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 BladeCuts. Todos os direitos reservados.</p>
+      <p>Desenvolvido por <a href="#">Pedro Nascimento</a></p>
+    </div>
+    <div style="text-align:center">
+      <button class="admin-hidden-btn" onclick="window.location.href='admin-login.html'">· adm ·</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="js/app.js"></script>
+<script>
+  // Render services and barbers from DB
+  document.addEventListener('DOMContentLoaded', () => {
+    const db = window.BladeCuts.loadDB();
+
+    // Services
+    const sg = document.getElementById('servicesDisplay');
+    if (sg) {
+      sg.innerHTML = db.services.map(s => `
+        <div class="service-card" onclick="window.location.href='agendamento.html'">
+          <img src="https://via.placeholder.com/60x60/7c3aed/ffffff?text=${encodeURIComponent(s.icon)}" alt="${s.name}" class="service-image">
+          <div class="service-name">${s.name}</div>
+          <div class="service-desc">${s.desc}</div>
+          <div class="service-price">${window.BladeCuts.formatBRL(s.price)}</div>
+          <div class="service-duration">⏱ ${s.duration}</div>
+        </div>
+      `).join('');
+    }
+
+    // Barbers
+    const bg = document.getElementById('barbersDisplay');
+    if (bg) {
+      bg.innerHTML = db.barbers.map(b => `
+        <div class="barber-card">
+          <div class="barber-avatar">${b.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+          <div class="barber-name">${b.name}</div>
+          <div class="barber-title">${b.title}</div>
+          <div class="barber-specialty">${b.specialty}</div>
+          <div class="barber-badge">✦ Disponível</div>
+        </div>
+      `).join('');
+    }
+
+    // Re-trigger observers
+    document.querySelectorAll('.service-card, .barber-card, .step-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    });
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.service-card, .barber-card, .step-card').forEach(el => obs.observe(el));
+  });
+</script>
+<script src="chatbot.js"></script>
+</body>
+</html>
